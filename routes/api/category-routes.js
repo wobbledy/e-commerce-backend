@@ -47,7 +47,7 @@ router.post('/', async (req, res) => {
 // Updates a category by its `id` value
 router.put('/:id', async (req, res) => {
   try {
-    const categoryData = await Category.update({
+    const categoryData = await Category.update(req.body, {
       where: {
         id: req.params.id,
       },
